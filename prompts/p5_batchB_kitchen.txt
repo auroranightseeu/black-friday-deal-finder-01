@@ -1,0 +1,9 @@
+LANJUTAN sesi sama — Batch A SELESAI (7 offer, commit bb76e92, 3 commit lokal). AirPods Pro 3 di-skip dengan benar (1 sumber + harga sama dengan starter). Sekarang Batch B.
+
+TUGAS RUN INI — 4 produk kitchen, tulis offer SEGERA setelah terverifikasi, lalu commit + lapor singkat:
+1. Instant Pot Duo Plus 6 qt (Amazon) → o12.
+2. KitchenAid Artisan Series 5 qt Stand Mixer (Target) → o13.
+3. Vitamix 5200 Blender (Amazon) → o14.
+4. Nespresso Vertuo Next Coffee Machine (Target) → o15.
+ATURAN VERIFIKASI (urut per produk, maks 10 menit/produk): (a) coba halaman produk toko via scripts/scrape.py (r.jina.ai) atau fetch langsung; (b) bila toko diblokir/timeout 2x, coba produk YANG SAMA di toko alternatif (Amazon/Walmart/Target — yang bisa dibaca), jadikan itu storeId offer-nya dan catat perpindahan toko di commit message; (c) bila semua toko diblokir, pakai jalur cadangan: harga dikonfirmasi MINIMAL 2 sumber deal terpercaya yang menyebut harga + toko + nama produk persis, url = URL halaman produk toko itu (pastikan ada via search, jangan ditebak); (d) bila tetap tak terverifikasi → SKIP + satu baris DATA_SKIPPED.md. Harga SEN integer; median90/low90/low90Date null bila tak ada data historis terverifikasi (jangan karang); checkedAt waktu harga terlihat ISO +07:00 hari ini 27 Nov 2026; code/terms hanya bila tertulis di sumber; pastikan nama products.js cocok dengan varian terverifikasi (perbarui bila perlu, catat di commit).
+Terakhir: node --check app/data/offers.js + node scripts/check-offers.mjs, git add -A, commit lokal. Lapor SINGKAT (maks ~15 baris): offer baru (produk, toko akhir, harga, list, jalur verifikasi), skip + alasan. Jangan sentuh fondasi atau offer lama.

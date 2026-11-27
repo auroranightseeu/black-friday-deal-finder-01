@@ -1,0 +1,8 @@
+LANJUTAN sesi sama — run gaming sebelumnya saya hentikan (16 menit, 0 offer: konsol PS5/Xbox/Switch 2 sulit diverifikasi stok/harga first-party). State: 17 offer, 6 commit lokal. Bukti /tmp sudah ada untuk PS5 + Xbox (halaman Walmart/Amazon).
+
+TUGAS RUN INI — tutup gaming dengan cepat:
+1. PS5 Slim, Xbox Series X, Switch 2: JANGAN fetch ulang berulang. Putuskan dari bukti /tmp yang sudah ada + MAKSIMAL 1 fetch tambahan per produk: bila tidak ada listing "Sold and shipped by" toko itu sendiri dengan harga tampil (in-stock), SKIP dan tulis satu baris alasan ke DATA_SKIPPED.md. Jangan buang >3 menit per konsol.
+2. DualSense Wireless Controller (Amazon) → o26: verifikasi harga + list di halaman produk Amazon, tulis offer (varian standar yang harganya tampil).
+3. node --check app/data/offers.js + node scripts/check-offers.mjs, git add -A, commit lokal "Batch C gaming: N offer (+ skip konsol)".
+4. Lapor SINGKAT (maks ~12 baris): offer DualSense (harga, list), konsol yang di-skip + alasan singkat, commit.
+Jangan sentuh fondasi atau offer lama.

@@ -1,0 +1,8 @@
+LANJUTAN sesi sama — run laptop/TV sebelumnya saya hentikan (18 menit, hanya MacBook selesai). State: 19 offer, 7 commit lokal (terakhir ca4a214 gaming). Bukti /tmp sudah ada: halaman iPad Walmart, search LG C5 Walmart, search MacBook.
+
+TUGAS RUN INI — tutup Batch C dengan cepat, MAKSIMAL 5 menit per produk, putuskan dari bukti yang sudah ada + maksimal 1 fetch tambahan:
+1. ASUS ROG Zephyrus G14 (Amazon) → o28: bila harga first-party tak tampil dalam 1 fetch, SKIP.
+2. Apple iPad A16 11th Gen (Amazon/Walmart — bukti Walmart sudah ada) → o29: tulis dari bukti yang ada bila harga first-party jelas.
+3. LG 55-inch C5 OLED evo (Amazon/Walmart — bukti search Walmart sudah ada) → o30: bila harga first-party tak tampil dalam 1 fetch, SKIP.
+Aturan: harga SEN integer; median90/low90/low90Date null; checkedAt waktu harga terlihat ISO +07:00 hari ini 27 Nov 2026; sourceUrl = URL halaman produk toko akhir; hanya listing "Sold and shipped by" toko itu sendiri; SKIP + satu baris DATA_SKIPPED.md bila tak terverifikasi; nama products.js disesuaikan varian terverifikasi bila perlu.
+Terakhir: node --check app/data/offers.js + node scripts/check-offers.mjs, git add -A, commit lokal "Batch C laptop/tv: N offer". Lapor SINGKAT (maks ~12 baris): offer baru (produk, toko, harga, list), skip + alasan, commit. JANGAN mulai hal lain di run ini.

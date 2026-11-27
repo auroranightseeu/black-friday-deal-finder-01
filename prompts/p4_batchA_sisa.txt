@@ -1,0 +1,9 @@
+LANJUTAN sesi sama — run sebelumnya BERHASIL (exit 0). State: 4 offer (o01 Sony XM6 $348 Amazon, o03 Bose QC Ultra II $369 Walmart, o05 Ring Pro $249.99 Amazon, o07 Hue $149.49 Amazon), 2 commit lokal (c492901, e4b9e39), DATA_SKIPPED.md ada (Blink, Sonos, Nest). Semua median90/low90 null (CCC CAPTCHA, Keepa login) → sinyal routine, itu jujur, jangan karang.
+
+TUGAS RUN INI — 4 produk, tulis offer SEGERA setelah terverifikasi, lalu commit + lapor singkat:
+1. Shark Stratos Cordless Stick Vacuum IZ862H (Walmart) → offer o09.
+2. Levoit Core 300S Air Purifier (Amazon) → offer o10.
+3. Bissell Little Green Portable Carpet Cleaner (Walmart) → offer o11.
+4. Apple AirPods Pro 3 (Best Buy) → offer o02. Best Buy diblokir langsung dari VM — pakai JALUR CADANGAN yang diizinkan RENCANA §6 langkah 4: verifikasi harga dari MINIMAL 2 sumber deal terpercaya yang menyebut harga Best Buy + nama produk persis (mis. roundup Black Friday / deal site), url tetap URL halaman produk Best Buy (pastikan URL itu ada via hasil search, bukan ditebak), sourceUrl = halaman Best Buy itu; catat di offer terms atau DATA_SKIPPED.md bila hanya 1 sumber → SKIP. Jangan karang harga.
+Aturan umum: harga SEN integer; median90/low90/low90Date null bila tak terverifikasi; checkedAt waktu harga terlihat ISO +07:00 hari ini 27 Nov 2026; code/terms hanya bila tertulis di sumber; produk tak terverifikasi dalam ~10 menit → SKIP + satu baris DATA_SKIPPED.md. Pastikan nama produk di products.js cocok dengan varian yang diverifikasi (mis. p07 Hue ternyata Bridge Pro — bila nama products.js beda varian, perbarui namanya dan catat di commit message). Jangan sentuh fondasi/4 offer lama kecuali memperbaiki nama produk.
+Terakhir: node --check app/data/offers.js + node scripts/check-offers.mjs, git add -A, commit lokal. Lapor SINGKAT (maks ~15 baris): offer baru (produk, toko, harga, list, jalur verifikasi), skip + alasan.

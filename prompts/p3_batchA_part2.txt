@@ -1,0 +1,10 @@
+LANJUTAN sesi sama — terputus lagi karena API "service is busy". 3 offer sudah tertulis dan terverifikasi pengawas dari bukti /tmp (o01 Sony XM6 $348, o05 Ring Pro $249.99, o07 Hue $149.49). Lanjutkan dengan cara KECIL dan CEPAT seperti run sebelumnya: tulis offer SEGERA setelah satu produk terverifikasi.
+
+TUGAS RUN INI — 4 produk Batch A, lalu commit + lapor singkat:
+1. Blink Outdoor 4 (3-camera, Amazon): ASIN B0B1N5SNS4 ternyata 404 — cari URL produk Amazon yang benar via search, verifikasi harga + list, tulis offer o08.
+2. Bose QuietComfort Ultra Headphones 2nd Gen (Walmart): verifikasi harga + list di halaman produk Walmart, tulis offer o03.
+3. Sonos Era 100 (Best Buy): verifikasi harga + list di halaman produk Best Buy, tulis offer o04.
+4. Google Nest Learning Thermostat 4th Gen (Best Buy): verifikasi harga + list, tulis offer o06.
+Aturan: harga SEN integer; median90/low90/low90Date null bila tidak ada data historis terverifikasi (jangan karang); checkedAt waktu harga terlihat, ISO +07:00 hari ini 27 Nov 2026; sourceUrl = URL halaman toko; code/terms hanya bila tertulis di halaman toko; produk yang tidak terverifikasi dalam ~10 menit → SKIP, satu baris di DATA_SKIPPED.md, lanjut. JANGAN karang harga/URL/checkedAt. Pakai scripts/scrape.py bila membantu. Jangan verifikasi ulang fondasi atau 3 offer yang sudah ada.
+5. Terakhir: node --check app/data/offers.js, lalu git add -A + commit lokal "Batch A part 1-2: N offer".
+6. Lapor SINGKAT (maks ~15 baris): offer baru (produk, toko, harga, list), yang di-skip + alasan.

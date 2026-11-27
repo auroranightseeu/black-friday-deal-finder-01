@@ -1,0 +1,19 @@
+Selesai. Dua file markdown sudah ditulis, tidak ada kode situs, repo, atau submit yang dibuat.
+
+**`RISET.md`** (33 KB) — bagian 1–3 dipertahankan, marker `<!-- PART2 -->` sudah diganti dengan:
+
+- **§4 Yang harus dihindari** — empat tabel terpisah: gate teknis (993 entri, 16 MiB, 1 MiB HTML, no build step, no network resource, dossier identik, semua JS parse), judge (kartu kosong, filter palsu, semua badge "HOT", harga tak masuk akal, teks ke judge), finalist review manual (deal fiktif/basi, link salah, screenshot bukan render sendiri, copy), transcript gate (30% baris kode, 5 turn, system prompt wajib diunggah), plus kesalahan proses. Termasuk koreksi penting: `href` ke halaman toko **wajib ada** dan bukan pelanggaran gate references.
+- **§5 Struktur situs** — pohon 15 file (`index.html`, `style.css`, `favicon.svg`, 3 file data, 8 file JS), fungsi tiap file, alur search/filter/sort tanpa network (classic script → `window.DF` → indeks Map → hash state → satu `innerHTML`), dan tabel anggaran ukuran ≤ 90 KB mentah / ≤ 25 KB gzip.
+- **§6 30 deal** — tabel produk/toko/kategori untuk 8 kategori dan 11 toko, 8 kandidat multi-toko ditandai †, target ±42 offer, prosedur 6 langkah pengisian offer, aturan penggantian model, timebox 12 menit/produk. **Tanpa harga** — hanya format placeholder.
+- **§7 Screenshot** — 4 gambar (1280×800 grid, 1280×800 filter aktif, 1280×1080 detail, 390×844 HP), klaim yang dibuktikan tiap gambar, cara kompresi kalau > 256 KiB.
+- **§8 Langkah BUILD** — 9 fase (0–9) dengan jam kumulatif sampai 41, tabel checklist gate lokal 14 item beserta perintah shell-nya, dan tabel pembagian waktu.
+
+**`RENCANA.md`** (23 KB) — versi mandiri: ringkasan, tabel kriteria judge → aksi konkret, konsep yang ditiru, pembeda vs starter/entry generik, larangan, struktur situs + alur data, 30 deal, rencana screenshot, 9 fase build, checklist gate, dan §9 definisi selesai berupa checklist.
+
+Dua hal yang saya rapikan saat verifikasi: contoh kalimat bukti sinyal yang tadinya memuat angka harga ilustratif (`$278 / $349 / $299`) saya ganti jadi template field supaya tidak terbaca sebagai harga karangan — konsisten dengan instruksi "jangan karang harga".
+
+STDERR-TAIL:
+Warning: Node.js 24.22.1 can cause high temporary memory usage during shell safety checks. Upgrade to Node.js 26.12.1. Qwen Code will continue normally. See https://github.com/QwenLM/qwen-code/issues/15165
+Warning: running headless with --yolo / approval-mode=yolo and no sandbox. All tool calls (shell, write, edit) auto-execute at this process's privilege level. Configure tools.executionSandbox on Linux or a supported legacy sandbox via --sandbox / QWEN_SANDBOX, or set QWEN_CODE_SUPPRESS_YOLO_WARNING=1 to silence this notice.
+
+EXIT:0

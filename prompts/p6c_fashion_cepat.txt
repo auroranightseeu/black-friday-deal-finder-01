@@ -1,0 +1,8 @@
+LANJUTAN sesi sama — run sebelumnya saya hentikan karena 14 menit tanpa offer baru. State: 11 offer (terakhir o16 Levi's 501), 4 commit lokal. Bukti /tmp sudah ada untuk Adidas Samba (samba_w.txt, page Adidas women B0FFZS7MC8).
+
+TUGAS RUN INI — selesaikan fashion dengan KEPUTUSAN CEPAT (maks 2 turn per produk; bila harga tak bisa dipastikan dalam 2 fetch, SKIP dan lanjut — jangan berputar-putar):
+1. Adidas Samba OG (Amazon) → o17: pakai varian standar yang harganya tampil jelas di halaman yang sudah di-fetch (Women's Samba OG / Men's Cloud White-Core Black — pilih SATU varian yang harganya tampil, tulis varian itu di nama products.js p17, jangan membandingkan semua ukuran/warna).
+2. Uniqlo Ultra Light Down Jacket (Uniqlo → bila gagal, Amazon) → o18: varian standar (Men's, warna yang harganya tampil).
+3. Coach Tabby Shoulder Bag 26 (Coach → bila gagal, Amazon) → o19: varian standar.
+Aturan: harga SEN integer; median90/low90/low90Date null bila tak terverifikasi; checkedAt waktu harga terlihat ISO +07:00 hari ini 27 Nov 2026; sourceUrl = URL halaman produk toko akhir; toko alternatif dicatat di commit; SKIP + satu baris DATA_SKIPPED.md bila tak terverifikasi. Tulis offer SEGERA setelah satu produk diputuskan.
+Terakhir: node --check app/data/offers.js + node scripts/check-offers.mjs, git add -A, commit lokal "Batch B fashion: N offer". Lapor SINGKAT (maks ~12 baris): offer baru (produk, toko, harga, list), skip + alasan.

@@ -1,0 +1,12 @@
+LANJUTAN sesi sama — kamu terputus lagi karena API "service is busy". Ubah cara kerja: KECIL dan CEPAT. Jangan riset panjang. Tulis offer ke file SEGERA setelah satu produk terverifikasi, lalu lanjut.
+
+FAKTA STATE (terverifikasi pengawas, jangan cek ulang): fondasi lengkap + commit c492901 "Fase 0". app/data/offers.js MASIH KOSONG. scripts/scrape.py sudah ada (fetch via r.jina.ai + grep harga). Bukti fetch di /tmp: p01.txt (Sony XM6 Amazon), ring.txt + p05.txt (Ring), hue_s.txt (Hue), blink_s.txt + blink3.txt (Blink — TAPI /tmp/last_page.txt menunjukkan URL Amazon B0B1N5SNS4 itu 404, jadi ASIN Blink salah, cari ASIN yang benar), wm1.txt (Walmart), s_sn.txt, q.txt, h.txt.
+
+TUGAS RUN INI — tulis 5-6 offer Batch A saja, lalu BERHENTI dan lapor (jangan lanjut ke produk lain):
+1. Baca bukti /tmp yang sudah ada. Untuk tiap produk yang harganya SUDAH jelas dari bukti itu (harga sekarang + list dari halaman toko, URL produk final), tulis offer-nya LANGSUNG ke app/data/offers.js sekarang: Sony WH-1000XM6 (Amazon), Ring Battery Doorbell Pro (Amazon), Philips Hue Starter Kit (Amazon). Untuk Blink: cari dulu URL produk Amazon yang benar (search), verifikasi harga, baru tulis.
+2. Lalu verifikasi + tulis 2 produk berikut (pakai scripts/scrape.py atau fetch langsung, satu produk sekali jalan): Bose QuietComfort Ultra Headphones 2nd Gen (Walmart), Sonos Era 100 (Best Buy).
+3. Aturan harga: SEN integer. median90/low90/low90Date: isi HANYA bila ada data historis terverifikasi (Keepa/CamelCamelCamel/dll.); kalau tidak ada, null. checkedAt = waktu harga terlihat, ISO +07:00, hari ini 27 Nov 2026 (~15:15 WIB sekarang). sourceUrl = URL halaman toko. code/terms hanya bila tertulis di halaman toko. Kalau satu produk tidak bisa diverifikasi dalam ~10 menit, SKIP, catat satu baris di DATA_SKIPPED.md, lanjut. JANGAN karang harga/URL/checkedAt. JANGAN pakai harga starter kit.
+4. Setelah offer tertulis: node --check app/data/offers.js; commit lokal "Batch A part 1: N offer".
+5. Lapor SINGKAT: offer yang ditulis (produk, toko, harga, list, sumber: halaman toko via jina / langsung), yang di-skip + alasan. Maksimal ~15 baris laporan.
+
+PENTING: hemat turn. Jangan menulis analisis panjang, jangan fetch halaman yang sama dua kali, jangan verifikasi ulang fondasi.

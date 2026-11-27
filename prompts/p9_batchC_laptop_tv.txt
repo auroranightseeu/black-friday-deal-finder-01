@@ -1,0 +1,11 @@
+LANJUTAN sesi sama — run gaming mati karena API "service is busy" sebelum commit. State terverifikasi pengawas: 18 offer (DualSense sudah tertulis, 3 konsol di-skip dengan alasan tercatat di DATA_SKIPPED.md), perubahan belum commit.
+
+TUGAS RUN INI — dua bagian:
+A. Commit dulu yang tertunda: node --check app/data/offers.js + node scripts/check-offers.mjs, git add -A, commit lokal "Batch C gaming: DualSense + 3 konsol di-skip".
+B. Batch C part 2 — laptop/TV, 4 produk, tulis offer SEGERA setelah terverifikasi:
+1. Apple MacBook Air 13-inch (M4) (Best Buy diblokir → langsung Amazon) → o27.
+2. ASUS ROG Zephyrus G14 (Best Buy diblokir → langsung Amazon) → o28.
+3. Apple iPad (A16, 11th Gen) (Amazon) → o29.
+4. LG 55-inch C5 OLED evo (Best Buy diblokir → langsung Amazon/Walmart) → o30.
+ATURAN (sama): maks 10 menit/produk; harga SEN integer; median90/low90/low90Date null bila tak ada data historis terverifikasi (jangan karang); checkedAt waktu harga terlihat ISO +07:00 hari ini 27 Nov 2026; sourceUrl = URL halaman produk toko akhir; code/terms hanya bila tertulis di sumber; hanya listing "Sold and shipped by" toko itu sendiri (bukan marketplace); produk tak terverifikasi → SKIP + satu baris DATA_SKIPPED.md; nama products.js disesuaikan varian terverifikasi bila perlu (tulis konfigurasi yang harganya tampil: RAM/storage/ukuran).
+Terakhir: node --check + check-offers, git add -A, commit lokal "Batch C laptop/tv: N offer". Lapor SINGKAT (maks ~15 baris): commit gaming, offer baru (produk, toko akhir, harga, list, jalur verifikasi), skip + alasan. Jangan sentuh fondasi atau offer lama.

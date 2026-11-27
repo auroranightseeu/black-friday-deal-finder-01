@@ -1,0 +1,8 @@
+LANJUTAN sesi sama — run sebelumnya terputus karena runtime restart (bukan API error). State terverifikasi pengawas: 7 offer di app/data/offers.js (o01 Sony $348, o03 Bose $369, o05 Ring $249.99, o07 Hue $149.49, o09 Shark $499.99, o10 Levoit $119.99, o11 Bissell $84.99), 2 commit lokal (terakhir e4b9e39). Qwen sudah diinstal ulang 0.28.6.
+
+TUGAS RUN INI — singkat, selesaikan Batch A lalu commit:
+1. Apple AirPods Pro 3 (Best Buy) → offer o02, MAKS 10 menit: Best Buy diblokir dari VM — pakai jalur cadangan RENCANA §6 langkah 4: harga harus dikonfirmasi MINIMAL 2 sumber deal terpercaya yang menyebut harga Best Buy + nama produk persis; url = URL halaman produk Best Buy (pastikan ada via hasil search, jangan ditebak); sourceUrl = halaman Best Buy itu. Kalau tidak dapat 2 sumber → SKIP, tambah satu baris ke DATA_SKIPPED.md, jangan karang.
+2. node --check app/data/offers.js + node scripts/check-offers.mjs. Perbaiki bila gagal.
+3. git add -A, commit lokal "Batch A selesai: 7-8 offer (sebutkan jumlah akhir + skip)".
+4. Lapor SINGKAT (maks ~12 baris): hasil AirPods (offer/skip + harga/sumber), jumlah offer Batch A akhir, commit.
+Jangan sentuh fondasi atau 7 offer lama. Jangan mulai Batch B di run ini.

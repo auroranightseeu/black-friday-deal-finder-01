@@ -1,0 +1,8 @@
+LANJUTAN sesi sama — run sebelumnya terputus karena runtime restart (Qwen sudah diinstal ulang 0.28.6). State terverifikasi pengawas: 16 offer di app/data/offers.js (belum commit — LEGO Orchid + Barbie Dreamhouse sudah tertulis, Squishmallows belum), 5 commit lokal (terakhir 7f230aa fashion).
+
+TUGAS RUN INI — singkat, selesaikan Batch B toys lalu commit:
+1. Squishmallows 16-inch Plush → o22, MAKS 10 menit: coba Amazon/Walmart (Target mati di VM). Pilih SATU varian/karakter yang harganya tampil jelas, tulis varian itu di nama products.js p22. Bila tak terverifikasi → SKIP + satu baris DATA_SKIPPED.md.
+2. node --check app/data/offers.js + node scripts/check-offers.mjs.
+3. git add -A, commit lokal "Batch B toys: N offer (LEGO, Barbie, Squishmallows/skip)".
+4. Lapor SINGKAT (maks ~12 baris): hasil Squishmallows, daftar 3 offer toys (produk, toko akhir, harga, list), commit.
+Jangan sentuh fondasi atau offer lama. Jangan mulai Batch C di run ini.

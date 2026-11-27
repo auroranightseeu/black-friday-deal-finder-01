@@ -1,0 +1,8 @@
+LANJUTAN sesi sama — fashion SELESAI (14 offer total, commit 7f230aa, 5 commit lokal). Sekarang Batch B toys (3 produk terakhir Batch B).
+
+TUGAS RUN INI — 3 produk toys, tulis offer SEGERA setelah terverifikasi, lalu commit + lapor singkat:
+1. LEGO Icons Orchid 10311 (Target → bila Target gagal, coba Amazon/Walmart) → o20.
+2. Barbie Dreamhouse (Walmart) → o21.
+3. Squishmallows 16-inch Plush (Target → bila Target gagal, coba Amazon/Walmart) → o22.
+ATURAN (sama): maks 10 menit/produk, maks 2 turn per produk bila harga tak kunjung pasti → SKIP; harga SEN integer; median90/low90/low90Date null bila tak ada data historis terverifikasi (jangan karang); checkedAt waktu harga terlihat ISO +07:00 hari ini 27 Nov 2026; sourceUrl = URL halaman produk toko akhir; code/terms hanya bila tertulis di sumber; toko alternatif dicatat di commit; nama products.js disesuaikan varian terverifikasi bila perlu (mis. Squishmallows: tulis karakter + ukuran yang harganya tampil, mis. "Squishmallows 16\" — pilih SATU varian yang harganya tampil jelas).
+Terakhir: node --check app/data/offers.js + node scripts/check-offers.mjs, git add -A, commit lokal "Batch B toys: N offer". Lapor SINGKAT (maks ~12 baris): offer baru (produk, toko akhir, harga, list, jalur verifikasi), skip + alasan. Jangan sentuh fondasi atau offer lama.

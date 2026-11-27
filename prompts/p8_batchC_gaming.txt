@@ -1,0 +1,9 @@
+LANJUTAN sesi sama — Batch B SELESAI (17 offer total, commit e1623de, 6 commit lokal). Sekarang Batch C part 1 (gaming).
+
+TUGAS RUN INI — 4 produk, tulis offer SEGERA setelah terverifikasi, lalu commit + lapor singkat:
+1. PlayStation 5 Slim (Disc Drive) (Walmart) → o23.
+2. Xbox Series X 1TB (Best Buy diblokir → langsung coba Amazon/Walmart untuk model yang sama) → o24.
+3. Nintendo Switch 2 (Target diblokir → langsung coba Amazon/Walmart) → o25.
+4. DualSense Wireless Controller (Amazon) → o26.
+ATURAN (sama): maks 10 menit/produk, maks 2-3 turn per produk bila harga tak kunjung pasti → SKIP; harga SEN integer; median90/low90/low90Date null bila tak ada data historis terverifikasi (jangan karang); checkedAt waktu harga terlihat ISO +07:00 hari ini 27 Nov 2026; sourceUrl = URL halaman produk toko akhir; code/terms hanya bila tertulis di sumber; toko alternatif dicatat di commit; nama products.js disesuaikan varian terverifikasi bila perlu (mis. PS5 Slim: tulis edisi disc/digital yang harganya tampil; Switch 2: tulis bundel/varian yang harganya tampil). Perhatian: konsol game rawan stok habis / harga marketplace — hanya catat listing "Sold and shipped by" toko itu sendiri, BUKAN marketplace pihak ketiga; bila hanya marketplace yang tampil, SKIP.
+Terakhir: node --check app/data/offers.js + node scripts/check-offers.mjs, git add -A, commit lokal "Batch C gaming: N offer". Lapor SINGKAT (maks ~12 baris): offer baru (produk, toko akhir, harga, list, jalur verifikasi), skip + alasan. Jangan sentuh fondasi atau offer lama.

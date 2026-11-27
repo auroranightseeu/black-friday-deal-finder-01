@@ -1,0 +1,17 @@
+Kamu bekerja di folder /home/hatch/workspace/make-fun/black-friday untuk bounty make.fun black-friday-deal-finder-01.
+
+Tugas ini HANYA update rencana berdasarkan catatan vision. Jangan tulis kode, jangan mulai BUILD, jangan buat repo GitHub, jangan submit apa pun.
+
+Langkah:
+1. Baca file VISION.md, RENCANA.md, dan RISET.md di folder ini (pakai tool baca file).
+2. VISION.md berisi catatan vision dari model yang bisa baca gambar. Isi pentingnya:
+   - Screenshot entry musuh: 0 berhasil diakses, karena belum ada round penjurian yang berjalan (round 1 baru 27 Nov 2026 19:42 WIB). Jadi tidak ada data musuh yang bisa dipakai — tulis ini apa adanya, jangan ngarang.
+   - Tiga screenshot STARTER kit sudah dibaca: daftar 8 baris teks polos tanpa jam cek per deal, tanpa sinyal deal, tanpa filter/sort yang terlihat, tanpa gambar; halaman detail setengah kosong tanpa perbandingan antar toko dan tanpa bukti harga historis; jam cek dalam UTC; sumber harga berupa live blog agregator, bukan halaman toko.
+3. Perbarui RENCANA.md (edit file di tempat) berdasarkan temuan vision itu:
+   - Tambahkan satu bagian baru "Addendum vision 27 Nov 2026" di awal RENCANA.md yang menjelaskan: tidak ada screenshot musuh yang bisa dibaca (alasannya), dan apa yang dipelajari dari screenshot starter.
+   - Sesuaikan bagian "yang ditiru secara konsep", "yang dibuat lebih bagus", dan "yang dihindari" dengan kelemahan starter yang teramati (mis. jam cek tidak tampil di daftar, tidak ada sinyal, tidak ada perbandingan toko, halaman detail kosong, jam dalam UTC, sumber dari live blog). Jangan ubah struktur rencana secara keseluruhan dan jangan ubah daftar 30 produk — hanya tajamkan/beri penekanan berdasarkan temuan vision.
+   - Kalau ada poin rencana yang ternyata sudah tepat sebagai jawaban atas kelemahan starter, tulis eksplisit pasangannya (kelemahan starter X -> jawaban rencana Y).
+4. Tambahkan addendum singkat di akhir RISET.md (bagian baru "Addendum vision — 27 Nov 2026") yang merangkum: apa yang dicoba untuk mencari screenshot musuh dan hasilnya (0), apa yang terlihat di 3 screenshot starter, dan apa dampaknya pada rencana.
+5. Jangan ubah file lain. Jangan tulis kode program. Jangan buat file baru kecuali yang diminta di atas.
+
+Setelah selesai, tampilkan ringkasan singkat (maks 15 baris): apa yang berubah di RENCANA.md dan apa isi addendum RISET.md.

@@ -1,0 +1,9 @@
+LANJUTAN sesi sama — kitchen SELESAI (10 offer total, commit 2ca97fd, 4 commit lokal). Pola terkonfirmasi: Target & Best Buy praktis tak bisa dipakai dari VM (harga tak tampil / diblokir) — jadi untuk produk Target/Best Buy, langsung coba toko alternatif (Amazon/Walmart) untuk model yang sama, jangan buang waktu mengulang toko yang diblokir.
+
+TUGAS RUN INI — 4 produk fashion, tulis offer SEGERA setelah terverifikasi, lalu commit + lapor singkat:
+1. Levi's 501 Original Fit Jeans (Target → bila Target gagal, coba Amazon/Walmart) → o16.
+2. Adidas Samba OG (Amazon) → o17.
+3. Uniqlo Ultra Light Down Jacket (Uniqlo → bila uniqlo.com gagal, coba Amazon) → o18.
+4. Coach Tabby Shoulder Bag 26 (Coach → bila coach.com gagal, coba Amazon) → o19.
+ATURAN (sama seperti run kitchen): maks 10 menit/produk; harga SEN integer; median90/low90/low90Date null bila tak ada data historis terverifikasi (jangan karang); checkedAt waktu harga terlihat ISO +07:00 hari ini 27 Nov 2026; sourceUrl = URL halaman produk toko akhir; code/terms hanya bila tertulis di sumber; toko alternatif dicatat di commit message; produk tak terverifikasi → SKIP + satu baris DATA_SKIPPED.md; nama products.js disesuaikan varian terverifikasi bila perlu. Untuk fashion, pastikan varian yang diverifikasi jelas (warna/ukuran bila harga berbeda per varian — pilih varian standar yang harganya tampil, dan tulis varian itu di nama produk).
+Terakhir: node --check app/data/offers.js + node scripts/check-offers.mjs, git add -A, commit lokal. Lapor SINGKAT (maks ~15 baris): offer baru (produk, toko akhir, harga, list, jalur verifikasi), skip + alasan. Jangan sentuh fondasi atau offer lama.

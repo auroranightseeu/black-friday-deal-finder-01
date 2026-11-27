@@ -1,0 +1,8 @@
+Lanjutkan pekerjaan RISET yang sudah kamu mulai di folder ini. File RISET.md sudah berisi bagian 1-3 dan diakhiri marker <!-- PART2 -->. Jangan mengulang bagian 1-3.
+
+Tugas lanjutan, kerjakan berurutan:
+1. Ganti marker <!-- PART2 --> di RISET.md dengan bagian 4 sampai 8 dari prompt RISET awal (RISET_PROMPT.txt): (4) apa yang harus dihindari, daftar larangan konkret dari gate, judge, finalist review, dan transcript gate; (5) struktur situs yang diusulkan, file di app/ dan fungsi tiap file, cara search/filter/sorting bekerja tanpa network; (6) daftar 24-30 deal yang akan dicari dan dicek, produk nyata Black Friday 2026 dari toko besar (Amazon, Walmart, Best Buy, Target, dan sejenisnya), beragam kategori, tiap deal sebutkan produk, toko, dan kategori, jangan karang harga; (7) rencana screenshot 3-4 gambar; (8) langkah BUILD berikutnya secara berurutan dengan estimasi waktu untuk sisa sekitar 41 jam, termasuk verifikasi gate lokal sebelum submit.
+2. Buat file RENCANA.md di folder ini berisi rencana garap lengkap: apa yang ditiru secara konsep, apa yang dibuat lebih bagus, apa yang dihindari, struktur situs, daftar deal yang akan dicari, dan langkah BUILD berikutnya. RENCANA.md harus mandiri dan bisa dibaca tanpa RISET.md.
+3. Jangan mulai BUILD, jangan buat file kode situs, jangan buat repo GitHub, jangan submit apa pun. Hanya menulis RISET.md (melengkapi) dan RENCANA.md.
+
+Pertahankan gaya dan isi bagian 1-3 yang sudah ada. Jangan menyarankan menyalin kode atau deal starter. Jangan menyarankan teks yang ditujukan ke judge. Jangan mengarang skor atau peringkat entry lain.

@@ -1,0 +1,9 @@
+LANJUTAN sesi sama — Batch C SELESAI (19 offer total, 8 commit lokal, terakhir 7d5c867). Data primer selesai: 19 produk punya offer, 11 produk di-skip (tercatat di DATA_SKIPPED.md). Sekarang offer PEMBANDING multi-toko (untuk tabel perbandingan di halaman detail).
+
+TUGAS RUN INI — maksimal 4 offer pembanding, timebox KERAS 30 menit total untuk run ini, tulis SEGERA setelah terverifikasi, lalu commit + lapor singkat. Urutan prioritas (berhenti setelah 4 berhasil atau 30 menit habis):
+1. Sony WH-1000XM6 di Walmart (produk p01 sudah punya o01 Amazon) → offer baru.
+2. DualSense Wireless Controller di Walmart (p26 sudah punya o26 Amazon) → offer baru.
+3. Apple iPad A16 11-inch 128GB di Amazon (p29 sudah punya o29 Walmart) → offer baru.
+4. Vitamix 5200 di Walmart (p14 sudah punya o14 Amazon) → offer baru.
+ATURAN: id offer lanjut (o31, o32, ...); productId sama dengan produk primer; harga SEN integer dari halaman produk toko kedua (hanya listing "Sold and shipped by" toko itu sendiri); median90/low90/low90Date null; checkedAt waktu harga terlihat ISO +07:00 hari ini 27 Nov 2026; sourceUrl = URL halaman produk toko kedua; maks 7 menit per offer — bila tak terverifikasi, SKIP (tanpa catatan panjang, cukup satu baris di DATA_SKIPPED.md bila sempat, kalau tidak sempat lewati saja) dan lanjut ke berikutnya. Jangan sentuh offer primer.
+Terakhir: node --check app/data/offers.js + node scripts/check-offers.mjs, git add -A, commit lokal "Multi-toko: N offer pembanding". Lapor SINGKAT (maks ~12 baris): offer pembanding baru (produk, toko, harga, list), yang gagal + alasan singkat, total offer akhir.

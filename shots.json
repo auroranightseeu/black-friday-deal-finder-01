@@ -1,0 +1,26 @@
+[
+  {
+    "file": "shot-1-desktop-grid.png",
+    "path": "#/?sort=score",
+    "viewport": { "width": 1280, "height": 800 },
+    "shows": "Beranda tanpa filter, urut Deal score: header menampilkan 20 deal, 19 produk, 6 toko, 0 new low (nol karena belum ada baseline 90 hari yang terverifikasi), search + chip filter, lalu grid 20 kartu. Tiap kartu memuat harga list dicoret, harga sekarang, persen diskon, nama toko dan jam cek WIB."
+  },
+  {
+    "file": "shot-2-desktop-filtered.png",
+    "path": "#/?q=sony",
+    "viewport": { "width": 1280, "height": 800 },
+    "shows": "Search 'sony' aktif: angka hasil menyusut jadi '3 deal dari 20', facet count ikut menyesuaikan. Tiga kartu = Sony XM6 (Amazon) plus DualSense yang punya dua offer, di Amazon dan Walmart."
+  },
+  {
+    "file": "shot-3-detail.png",
+    "path": "#/p/p26",
+    "viewport": { "width": 1280, "height": 1080 },
+    "shows": "Halaman produk DualSense: harga besar $54.00 dari list $74.99 (-28%), strip sinyal Routine dengan bukti angka, tabel perbandingan 2 toko (Amazon, Walmart — harga, list, retur, price match, link), catatan bahwa kedua toko mencantumkan harga sama, lalu daftar sumber dengan jam cek WIB."
+  },
+  {
+    "file": "shot-4-mobile.png",
+    "path": "#/?sort=score",
+    "viewport": { "width": 390, "height": 844 },
+    "shows": "Layout 390px satu kolom: header ringkas, search selebar layar, chip bergulir horizontal, kartu ditumpuk vertikal tanpa overflow horizontal."
+  }
+]
