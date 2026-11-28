@@ -75,8 +75,18 @@
     var facets = DF.filter.facets(offers, state);
     var sorted = DF.sort.sort(rows, state.sort);
     el.chips.innerHTML = DF.render.chips(facets, state, storeName);
-    el.count.textContent = rows.length + (rows.length === 1 ? ' deal' : ' deal') + ' dari ' + offers.length;
-    el.grid.innerHTML = sorted.length ? sorted.map(DF.render.card).join('') : DF.render.empty(state);
+    el.count.textContent = rows.length + ' deal dari ' + offers.length;
+    /* Mark the biggest discount (price against the store's own list price) among the rows on screen; the sort order
+       is untouched, and a filtered list marks its own leader rather than one that is no longer visible. */
+    var topId = null;
+    var topOff = -1;
+    rows.forEach(function (o) {
+      var off = DF.filter.discount(o);
+      if (off > topOff) { topOff = off; topId = o.id; }
+    });
+    el.grid.innerHTML = sorted.length
+      ? sorted.map(function (o) { return DF.render.card(o, o.id === topId); }).join('')
+      : DF.render.empty(state);
   }
 
   function renderProduct(id) {
