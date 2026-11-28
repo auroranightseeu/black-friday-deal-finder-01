@@ -9,10 +9,11 @@
     return '<span class="mono" aria-hidden="true">' + f.esc(product.monogram) + '</span>';
   }
 
-  function card(o) {
+  function card(o, top) {
     var d = DF.filter.discount(o);
     return '' +
-      '<article class="card s-' + o.signal.kind + '">' +
+      '<article class="card s-' + o.signal.kind + (top ? ' top' : '') + '">' +
+        (top ? '<p class="topline"><b>Diskon terbesar</b> · dari harga list toko</p>' : '') +
         '<a class="card-head" href="#/p/' + f.esc(o.product.id) + '">' +
           monogram(o.product) +
           '<span class="card-id">' +
@@ -97,7 +98,9 @@
           '<span class="from">termurah di ' + f.esc(best.store.name) + ' · dicek ' + f.wib(best.checkedAt) + '</span>' +
         '</div>' +
       '</header>' +
-      '<p class="sig ' + best.signal.kind + '"><b>' + f.esc(best.signal.label) + '</b> · ' + f.esc(best.signal.evidence) + '</p>' +
+      '<div class="verdict">' +
+        '<p class="sig ' + best.signal.kind + '"><b>' + f.esc(best.signal.label) + '</b> · ' + f.esc(best.signal.evidence) + '</p>' +
+      '</div>' +
       '<h2>' + (offers.length === 1 ? 'Satu toko' : offers.length + ' toko') + '</h2>' +
       '<div class="tablewrap"><table class="cmp"><thead><tr><th scope="col">Toko</th><th scope="col">Harga</th>' +
         '<th scope="col">List</th><th scope="col">Retur</th><th scope="col">Price match</th><th scope="col">Link</th></tr></thead><tbody>' +
