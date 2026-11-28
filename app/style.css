@@ -50,11 +50,23 @@ a { color: inherit; }
 .stat b { font: 700 16px/1 var(--mono); }
 .stat span { font: 500 10px/1 var(--mono); color: var(--ink-3); letter-spacing: 0.06em; text-transform: uppercase; }
 
-/* lead */
-.lead { padding: 13px 0 11px; border-bottom: 1px solid var(--rule); }
-.lead h1 { font-size: clamp(22px, 2.1vw, 28px); }
-.lead p { margin: 7px 0 0; max-width: 96ch; color: var(--ink-2); font-size: 13.5px; }
+/* lead — the page's one dark band, the anchor above the fold. Every number in it is measured data, never a "best" claim. */
+.lead {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 28px;
+  margin: 0; padding: 15px 20px 14px; background: var(--ink); color: #f4f1e8;
+  border-bottom: 3px solid var(--mark);
+}
+.lead-main { flex: 1 1 360px; min-width: 0; }
+.lead h1 { font-size: clamp(20px, 2.1vw, 26px); color: #fffdf7; }
+.lead-line { margin: 6px 0 0; max-width: 62ch; color: #c9c4b6; font-size: 12.5px; }
 .lead b { font-weight: 600; }
+.lead-nums { text-align: right; }
+.lead-nums .big { display: flex; align-items: baseline; justify-content: flex-end; gap: 7px; margin: 0; }
+.lead-nums .big b { font: 700 38px/0.95 var(--mono); letter-spacing: -0.04em; color: #fffdf7; }
+.lead-nums .big span { font: 600 9.5px/1.2 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: #b8b2a3; }
+.lead-nums .sub { margin: 5px 0 0; font: 500 10px/1.35 var(--mono); color: #b8b2a3; }
+.lead-nums .flag { margin: 5px 0 0; font: 500 10px/1.35 var(--mono); color: #e6d3a9; }
+.lead-nums .flag b { color: #f2dcaa; letter-spacing: 0.06em; text-transform: uppercase; }
 
 /* The product page carries its own title and price, so the list's hero, search and facets are hidden there
    rather than repeated above it. */
@@ -97,11 +109,16 @@ body[data-view="product"] .chips { display: none; }
 .card.s-new-low::before { background: var(--new); }
 .card.s-strong::before { background: var(--strong); }
 .card.s-routine::before { background: var(--routine); }
+/* The score leader, marked by its own label — the label, not a colour, carries the claim. */
+.card.top { background: #fffdf4; box-shadow: inset 0 0 0 2px var(--ink); z-index: 1; }
+.topline { margin: 0 0 6px; font: 600 9px/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+.topline b { font-weight: 700; }
 
 .card-head { display: flex; gap: 8px; align-items: flex-start; text-decoration: none; }
 .mono {
   flex: 0 0 auto; display: grid; place-items: center; width: 28px; height: 28px;
-  border: 1px solid var(--rule-2); background: var(--paper); font: 700 11px/1 var(--mono); letter-spacing: 0.02em;
+  border: 1px solid var(--mark); background: var(--paper); color: var(--mark);
+  font: 700 11px/1 var(--mono); letter-spacing: 0.02em;
 }
 .card-id { display: flex; flex-direction: column; min-width: 0; }
 .brand { font: 600 9px/1.3 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
@@ -141,10 +158,19 @@ body[data-view="product"] .chips { display: none; }
 .dtitle .mono { width: 38px; height: 38px; font-size: 13px; }
 .dtitle h1 { font-size: clamp(19px, 2.1vw, 24px); margin: 2px 0 3px; max-width: 34ch; text-wrap: balance; }
 .dprice { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-.dprice .now { font-size: 32px; }
-.dprice .from { font: 11px/1.4 var(--mono); color: var(--ink-3); }
+.dprice .now { font-size: 34px; }
+.dprice .from { font: 11px/1.4 var(--mono); color: #b8b2a3; }
 .detail h2 { font-size: 11px; font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin: 16px 0 7px; }
-.detail .sig { margin-top: 10px; font-size: 12.5px; white-space: normal; overflow: visible; }
+/* The price and its evidence sit on one dark band, so the detail page has a block instead of a wall of text. */
+.verdict {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 18px;
+  margin-top: 10px; padding: 9px 14px; background: var(--ink); border-left: 4px solid var(--routine);
+}
+.detail .verdict .sig { margin: 0; font-size: 12.5px; white-space: normal; overflow: visible; color: #e7e2d4; }
+.detail .verdict .sig b { font-size: 10px; }
+.detail .verdict .sig.routine b { color: #f2dcaa; background: rgba(242, 220, 170, 0.14); }
+.detail .verdict .sig.new-low b { color: #a8e0bd; background: rgba(168, 224, 189, 0.14); }
+.detail .verdict .sig.strong b { color: #b8d4ef; background: rgba(184, 212, 239, 0.14); }
 .tablewrap { overflow-x: auto; border: 1px solid var(--rule); }
 table.cmp { width: 100%; border-collapse: collapse; background: var(--card); font: 13px/1.3 var(--mono); min-width: 520px; }
 table.cmp th, table.cmp td { text-align: left; padding: 7px 11px; border-bottom: 1px solid var(--rule); }
@@ -173,16 +199,26 @@ code { font: 12px/1 var(--mono); background: var(--paper); border: 1px solid var
   .wrap { width: calc(100% - 28px); }
   .top .wrap { flex-wrap: wrap; gap: 8px; min-height: 0; }
   .stats { gap: 14px; }
-  .lead { padding: 13px 0 11px; }
-  .lead p { font-size: 13px; }
-  .toolbar { padding: 9px 0 7px; }
+  /* The band keeps its numbers but gives the fold back to the first card. */
+  .lead { padding: 11px 14px 10px; gap: 6px 14px; }
+  .lead h1 { font-size: 18px; }
+  .lead-line { margin-top: 4px; font-size: 11.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .lead-nums { text-align: left; width: 100%; }
+  .lead-nums .big { justify-content: flex-start; gap: 6px; }
+  .lead-nums .big b { font-size: 26px; }
+  .lead-nums .sub { margin-top: 3px; }
+  .lead-nums .flag { margin-top: 3px; }
+  .toolbar { padding: 8px 0 6px; }
   .search { flex-basis: 100%; }
   .count { margin-left: 0; order: 3; }
   /* On a phone the facet row wraps instead of scrolling sideways: a horizontally scrolling strip
      inside a narrow column still let its content push the document wider, and wrapping keeps every
-     chip reachable without any horizontal scroll at all. */
-  .chips { flex-wrap: wrap; gap: 3px 10px; padding: 2px 0 8px; min-width: 0; }
-  .facet { flex: 0 1 auto; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+     chip reachable without any horizontal scroll at all. Tighter gaps give the first full price card
+     room inside a 390x844 fold. */
+  .chips { flex-wrap: wrap; gap: 2px 8px; padding: 2px 0 6px; min-width: 0; }
+  .facet { flex: 0 1 auto; flex-wrap: wrap; min-width: 0; max-width: 100%; gap: 2px; }
+  .flabel { margin-right: 2px; }
+  .chip { padding: 3px 7px; }
   /* minmax(0, 1fr), not 1fr: a bare 1fr track takes its minimum from the card's min-content width,
      and the nowrap spec/signal lines inside make that min-content wider than the phone. */
   .grid { grid-template-columns: minmax(0, 1fr); margin-top: 11px; }
