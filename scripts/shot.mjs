@@ -176,6 +176,28 @@ function cdp(wsUrl) {
           out.overflowX = document.documentElement.scrollWidth > document.documentElement.clientWidth + 1;
           out.detail = (document.getElementById('detail') || {}).innerText ? document.getElementById('detail').innerText.slice(0, 400) : '';
           out.stats = document.getElementById('stats') ? document.getElementById('stats').innerText.replace(/\\s+/g, ' ') : null;
+          /* A card counts as visible only when its whole box sits inside the viewport: a card clipped by the
+             bottom edge is not readable, so counting it would overstate what a screenshot shows. */
+          out.visibleCards = (() => {
+            const vw = window.innerWidth, vh = window.innerHeight;
+            return Array.prototype.filter.call(document.querySelectorAll('#grid .card'), (c) => {
+              const r = c.getBoundingClientRect();
+              return r.top >= 0 && r.left >= 0 && r.bottom <= vh + 0.5 && r.right <= vw + 0.5 && r.height > 0;
+            }).length;
+          })();
+          out.firstCardTop = (() => {
+            const c = document.querySelector('#grid .card');
+            return c ? Math.round(c.getBoundingClientRect().top) : null;
+          })();
+          out.cardHeight = (() => {
+            const c = document.querySelector('#grid .card');
+            return c ? Math.round(c.getBoundingClientRect().height) : null;
+          })();
+          out.gridCols = (() => {
+            const g = document.getElementById('grid');
+            if (!g) return null;
+            return getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length;
+          })();
           out.head = document.documentElement.outerHTML.slice(0, 200);
           return out;
         })()`,

@@ -188,6 +188,24 @@
       checkedAt: '2026-11-27T18:51:00+07:00',
       sourceUrl: 'https://www.walmart.com/ip/Sony-PS5-DualSense-Wireless-Controller-Midnight-Black/18288610344',
       code: '', terms: 'Midnight Black — was $74.99, sold and shipped by Walmart.com', shipping: 'Free shipping'
+    },
+    {
+      id: 'o32', productId: 'p04', storeId: 'walmart',
+      url: 'https://www.walmart.com/ip/Sonos-Era-100-Wireless-Speaker-Black/3398012247',
+      price: 17900, listPrice: 21900,
+      median90: null, low90: null, low90Date: null,
+      checkedAt: '2026-11-27T23:00:38+07:00',
+      sourceUrl: 'https://www.walmart.com/ip/Sonos-Era-100-Wireless-Speaker-Black/3398012247',
+      code: '', terms: 'Black — was $219.00, you save $40.00, sold and shipped by Walmart.com', shipping: 'Free shipping'
+    },
+    {
+      id: 'o33', productId: 'p02', storeId: 'walmart',
+      url: 'https://www.walmart.com/ip/AirPods-Pro-3/17835006350',
+      price: 14900, listPrice: 24900,
+      median90: null, low90: null, low90Date: null,
+      checkedAt: '2026-11-27T23:08:16+07:00',
+      sourceUrl: 'https://www.walmart.com/ip/AirPods-Pro-3/17835006350',
+      code: '', terms: 'Black Friday Deal — was $249.00, you save $100.00, sold and shipped by Walmart.com', shipping: 'Free shipping'
     }
   ];
 })();

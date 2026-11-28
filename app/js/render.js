@@ -26,7 +26,7 @@
           '<span class="now">' + f.money(o.price) + '</span>' +
           (d > 0 ? '<span class="off">-' + d + '%</span>' : '') +
         '</div>' +
-        '<p class="sig ' + o.signal.kind + '"><b>' + f.esc(o.signal.label) + '</b> · ' + f.esc(o.signal.evidence) + '</p>' +
+        '<p class="sig ' + o.signal.kind + '"><b>' + f.esc(o.signal.label) + '</b> · ' + f.esc(o.signal.short) + '</p>' +
         '<div class="card-foot">' +
           '<span class="store">' + f.esc(o.store.name) + '</span>' +
           '<span class="checked">Dicek ' + f.wib(o.checkedAt) + '</span>' +

@@ -1,6 +1,9 @@
 /* Deal signals: the three classes a price can fall into and the sentence of numbers that justifies it, plus the score
    that decides the default order. A signal is read off the data (price, listPrice, median90, low90) and never set by
-   hand; no baseline means routine with that stated, not a guessed "new low". */
+   hand; no baseline means routine with that stated, not a guessed "new low".
+   Each signal carries two wordings of the same fact: `evidence` is the full sentence for the product page, `short` is
+   the compact form the card prints. The card is one fixed line inside a ~294px column, so the full sentence there got
+   clipped mid-word; `short` says the same thing in fewer characters instead of being truncated. */
 (function () {
   var DF = (window.DF = window.DF || {});
   var f = DF.fmt;
@@ -23,7 +26,8 @@
       return {
         kind: ROUTINE,
         label: LABEL[ROUTINE],
-        evidence: 'No verified 90-day baseline for this store; ' + f.money(offer.price) + ' against a list price of ' + f.money(offer.listPrice)
+        evidence: 'No verified 90-day baseline for this store; ' + f.money(offer.price) + ' against a list price of ' + f.money(offer.listPrice),
+        short: 'No verified 90-day baseline'
       };
     }
     var median = offer.median90;
@@ -32,7 +36,8 @@
         kind: NEW_LOW,
         label: LABEL[NEW_LOW],
         evidence: f.money(offer.price) + ' vs 90-day median ' + f.money(median) +
-          (offer.low90Date ? ' · lowest ' + f.money(offer.low90) + ' on ' + f.date(offer.low90Date) : '')
+          (offer.low90Date ? ' · lowest ' + f.money(offer.low90) + ' on ' + f.date(offer.low90Date) : ''),
+        short: f.money(offer.price) + ' · 90-day low'
       };
     }
     if (offer.price <= median * 0.85) {
@@ -40,13 +45,15 @@
         kind: STRONG,
         label: LABEL[STRONG],
         evidence: f.money(offer.price) + ' vs 90-day median ' + f.money(median) + ' · ' +
-          f.pct(offer.price, median) + '% under the usual price'
+          f.pct(offer.price, median) + '% under the usual price',
+        short: f.money(offer.price) + ' · ' + f.pct(offer.price, median) + '% under usual'
       };
     }
     return {
       kind: ROUTINE,
       label: LABEL[ROUTINE],
-      evidence: f.money(offer.price) + ' vs 90-day median ' + f.money(median) + ' · the price it usually runs'
+      evidence: f.money(offer.price) + ' vs 90-day median ' + f.money(median) + ' · the price it usually runs',
+      short: f.money(offer.price) + ' vs usual ' + f.money(median)
     };
   }
 

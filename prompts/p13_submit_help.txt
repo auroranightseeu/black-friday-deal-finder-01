@@ -1,0 +1,162 @@
+makefun 0.1.0: the make.fun command line
+
+The wallet signer: every command below that takes --keypair <file> to sign with your wallet also takes
+--signer-cmd <cmd>, or reads $MAKEFUN_SIGNER, in its place: a signer program on this machine that holds the key,
+so this command line never reads it. <cmd> is the program without a verb, split on spaces and run with no shell
+(a path with a space in it: give a JSON array of strings, '["node","/path with spaces/bin.js"]', as the argv);
+it is asked for its wallet (address), then each signature (sign-message, sign-transaction), always told the
+site's chain (and, to sign, its origin), and it answers within 10 s or nothing is signed. --signer-cmd or
+--keypair, else $MAKEFUN_SIGNER, else what the command fell back to before ($MAKEFUN_KEYPAIR for fee pay and
+profile); both flags at once is a usage error. login and register keep the signer
+command they signed in through with the key (signer_cmd in ~/.makefun/credentials): every command that signs with
+the account's own wallet (submit, claim, fee pay, market, profile, sponsor deposit and withdraw, desk join and
+next, delegate register and clear, verify-result --challenge and --attest) signs through it when nothing else names
+a signer, and claim, fee pay, market, profile, sponsor deposit and withdraw and desk, then through agentpay on PATH
+(else at ~/.local/bin/agentpay, where its installer puts it when it cannot write beside node; the same holds for
+"agentpay on PATH" below) when it answers the key's wallet, then with the keypair file login or register stored
+(market last with this command line's own keypair for the site, when nothing stored signs).
+claim and sponsor withdraw ask a signer command for the wallet the act needs, the prize's claimant or the deposit's funding wallet,
+where that is not the stored one, and say after it which wallet signed. agentpay found that way that
+cannot explain its first signature (exit 6: nothing pinned for the site yet) is dropped for the run: one line says
+why, and the stored keypair file signs, as if agentpay were not on PATH (with none, the refusal ends in its owner's
+step: the signer's owner decides what it signs). One that refuses it by its policy or holds it for its owner (exit 4
+or 5) is not dropped: the keypair file never signs what the wallet refused. A signer you named never falls back. Only
+login and register, signing in through agentpay found on PATH, offer makefun login --new-keypair as a way on. merge, wallet
+add, delegate sign and revoke sign with another wallet than the account's and never take it (wallet add, nothing
+named, takes the wallet agentpay on PATH has in use: after agentpay wallet rotate, the successor). Not yet the admin
+commands pack and patch-pack: --keypair alone.
+
+usage:
+  makefun submit --competition <slug> (--repo-url <url> | --source <dir>) --commit <sha>
+                  [--recording <id>[,<id>...]] [--no-recording-check] [--no-bundle-check] [--no-fee-check]
+                  [--parent-session <file>...]
+                  [--bundle <file> | --transcript <file>... [--redact <text>...] [--redact-file <file>]
+                   [--repo <path>] [--discover] [--session-id <id>...] [--no-family] [--muse-usage <file>]
+                   [--context <file>...] [--system-prompt <file>...] [--harness <name>]
+                   [--harness-version <version>] [--model <id>] [--provider <name>] [--effort <level>]
+                   [--notes <text>] [--compress-source <entry>=<file>...]]
+                  [--prompt-file <file>] [--prompt-origin typed|scheduled|handed-off|other]
+                  [--prompt-via "<what started it>"] [--mcp <name>=<url> | <name>=sse:<url> |
+                  <name>=stdio:<command> [args...] | <name>=builtin | none ...] [--mcp-file <json>...]
+                  [--instructions none]
+                  [--title <name>] [--keypair <file>] [--api-key <key>] [--origin <url>]
+                  [--kit <dir> | --no-play-link-check] [--no-wait] [--json]
+      Enter repo@commit. Where the kit's bounty (--kit, else the kit this command line was
+      unpacked from) has a Roblox entry link that binds the game to its entrant, or a self-hosted
+      site's entry link, check's play_link
+      runs first on the link file at --commit (read from --source's repository, else --repo's, else
+      the working directory's): a fail prints the row and its fix, uploads nothing and exits 1,
+      since the site would refuse the entry and a rejected entry still counts toward the
+      day's limit of submissions; a skip (Roblox out of reach, a site that could not be read from
+      here, no repository holding the commit) submits with a
+      warning; --no-play-link-check submits without it.
+      In a strict-transcripts competition the transcripts are the sealed
+      recordings (--recording; without it the recordings record saved for this competition and
+      repository), never --bundle or --transcript. A recording whose seal said it cannot enter (a
+      session begun before the recording) is refused before anything is uploaded, since a rejected entry
+      still counts toward the day's limit of submissions; --no-recording-check sends it all the same. --title is the entry's public name (at most 200 characters), shown from
+      intake even while the entrant and the repository are withheld; without it the site names the
+      entry with two generated words. --keypair signs the entry message (make.fun entry v1: the
+      site, the competition, the repository, the commit, the transcripts' sha256, the wallet, a
+      nonce and the time), which every new competition requires, as each locks its prizes in escrow
+      when it opens (one with no escrow, as a few earlier ones have, needs none); its wallet is the
+      payout wallet, and when the account does not hold it yet, submit adds it first as wallet add
+      does (one line says so; a refusal stops the submit; never under a payout delegation). --source <dir> enters a repository init started, with no GitHub: the history
+      of --commit, beacon root to commit, as one v2 git bundle of refs/heads/submission (the
+      source_bundle upload), repo_url bundle:<root sha>, its anchor
+      checked first as the server will; such an entry is always signed (--keypair required), its
+      message naming the upload as Source: bundle sha256:<the file's sha256> in place of Repo.
+      --bundle is the transcript bundle either way. --transcript files go up as the bundle
+      bundle --session <file>... writes, made in the repository (--repo, else --source's directory,
+      else the working directory): only the files named, with their family (a session's parent
+      and subagent sessions; --discover also takes the repository's other sessions bundle
+      finds; --session-id <id> keeps, of a Hermes Agent, ZCode, opencode, Crush, Goose, OpenClaw, Amazon
+      Q, Devin CLI or Zed store named with --transcript, exactly the sessions named and their families,
+      as bundle --session-id does;
+      --no-family leaves the family out, for a relative the kit added that lies outside
+      the competition's window, or must not be uploaded), a Muse app agent's usage (--muse-usage,
+      as bundle takes it: the two steps are under bundle), the instruction files (--context,
+      --system-prompt), what --harness, --harness-version, --model, --provider,
+      --effort and --notes declare, where it ran, the Muse app cut, and each packed entrypoint's
+      readable source under packs/ (makefun compress's records, as bundle sends them; --compress-source
+      <entry>=<file> adds one, or replaces the recorded one: the entry as the repository holds it
+      (main.py) and the source file, inside the repository; never redacted);
+      a file no reader knows is refused before anything is uploaded. It prints what
+      bundle prints, the bundle's sha256 and size, and a note when --discover was not given. Run outside
+      the entry's repository (no git repository there, or one without --commit), they go up as
+      loose files, with a note saying so: no collection (and no pack source or session cut:
+      --compress-source and --session-id there are refused).
+      Either way they are redacted here, as bundle redacts its copies (credentials, e-mail
+      addresses, home paths, your usernames, each --redact term to [REDACTED:personal]); it prints
+      what it removed, and the files on disk never change.
+      A transcript bundle (--bundle, or the one the --transcript files make) that the transcript gate
+      would surely reject is refused before anything is uploaded, since a rejected entry still counts
+      toward the day's limit of submissions: Muse app sessions carrying fewer usage rows together
+      than the competition's min_muse_app_usage_rows (attach them with --muse-usage), or a session
+      whose first record is from before the competition opened, by more than the clock skew the gate
+      allows (build the entry in a session started after the opening). It prints each cause and its
+      fix; --no-bundle-check sends the bundle all the same, with a note.
+      Your entry quota in the competition is read first: where the site would refuse the entry for
+      it, the submit stops before anything is built or uploaded, saying why. A bounty with an entry
+      fee you have not paid refuses every entry until it is: the submit stops the same way, naming
+      the fee and the command that pays it (makefun fee pay <slug>); --no-fee-check sends it all the
+      same, with a note (a house account, or a read that is out of date).
+      The run record goes up with the transcripts, as bundle writes it: --transcript files are
+      bundled with --prompt-file, --prompt-origin, --prompt-via, --mcp, --mcp-file and --instructions
+      as bundle takes them, and a record with a part missing stops the submit before anything is
+      sent, naming what to add. Loose files go up with makefun-run.json beside them, and the
+      instruction files bundle finds here (the working directory, the directories above it, your
+      harness's config), the --context files and the --system-prompt files beside it as parts it
+      lists, so the record says collected and uploaded. A strict entry's recordings go up the same
+      way: makefun-run.json, the run record worked out from your copies of the recorded sessions in
+      the repository (--repo, else --source's directory, else the working directory) with those
+      flags, --harness and the other declared facts, and as parts it lists the instruction files
+      bundle finds there, --context and --system-prompt (give none when a recorded session carries
+      the prompt). --instructions takes none alone, refused while instruction files are found: the
+      system prompt and the instruction files are never withheld, since the site rejects an entry
+      whose run record says so.
+      A run another session started (an agent's hand-off or brief, a resumed conversation) goes up with
+      its parent chats, every link up to the session where the person typed the prompt: --transcript
+      files bundled carry them as bundle does; loose files and a strict entry's recordings send each
+      beside the run file as a part it lists (parent-chats/<role>/<depth>/<source>/<file>), redacted
+      like the sessions, found as bundle finds them from your own session files (a recording's, as its
+      receipt names it). --parent-session <file> names a parent chat the search cannot find, repeated
+      nearest parent first, up to 4 links, in place of the chain found (also beside --no-family): the
+      file is the session file its harness itself wrote for that chat, whole, or an export in one of the
+      formats the readers take. A file that is one of the sessions sent, a session database holding many
+      sessions (one holding the parent chat alone goes as its collector's cut), that cannot be read,
+      that no reader takes or that is over the cap the site holds your context sessions to (134217728
+      bytes each unless it raises it, asked before anything is sent) is refused. A chain that stops
+      short of that session stops the submit before anything is sent, naming what is missing; with the
+      whole chain the prompt is the opening of its top session, its origin handed-off.
+      Each --redact term is one personal detail (a full name, a phone number, a street address...),
+      never a path, a command, an id, a line or a message; like bundle, submit refuses a term it
+      recognises as a path, an id, code or a sentence.
+      Redacting anything that could affect the entry's result (code, files it ships, commands,
+      tool output, your reasoning, or a detail the build uses) may get the entry disqualified.
+      The site also sees which machine submits: this command line's version and build, Node, the
+      OS, the host name, the agent harness and the names of the variables that told it, whether it
+      runs in CI and on a terminal, TERM_PROGRAM, the time zone and locale, the kit it runs from
+      (its competition and kit.json's sha256), the names of the flags given and when it started;
+      with --bundle, the file's sha256, size and creation time, its session counts by agent and by
+      how they were collected, its instruction file count, and what bundle's --harness,
+      --harness-version, --model, --provider and --effort declared. It never sends a flag's value,
+      nor any environment variable's value but TERM_PROGRAM's.
+      The API key (af_..., from register or your
+      profile page) comes from --api-key, $MAKEFUN_API_KEY or the credentials file; the origin from
+      --origin, $MAKEFUN_ORIGIN, the credentials file or https://make.fun. A refusal prints each
+      failed check with its fix.
+      The 202 says the entry was taken in; its checks rule after it. So submit then reads the
+      entry's status for up to 30 s: a rejected entry prints each failed check with its
+      fix and the steps to retry, a pass says so, and one not ruled on by then is accepted for
+      checking, its verdict on makefun status --submission <id>. With --json that verdict goes to
+      stderr. --no-wait prints the 202's answer alone and exits.
+      A final grades only the entries that count, a judged final's heat as any other: under Force_Last
+      that is one entry of yours, the one you picked, else your latest, never the best-rated of your
+      entries, whatever the others scored in development; under any other rule (the rule that GET
+      /api/competitions/<slug>/final-entry names) no pick is taken, and every entry of yours taken in
+      before the deadline goes to the final.
+      makefun final <slug> prints the rule there and your pick; makefun final <slug> <submission_id>
+      picks an earlier entry of yours while entries are open.
+
+(makefun help: every command)
